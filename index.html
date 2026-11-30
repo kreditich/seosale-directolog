@@ -222,6 +222,21 @@
   .cred b{min-width:0}
 
 
+  /* ===== Кнопки: пробегающая волна при наведении ===== */
+  .btn,.cf-pill{position:relative;overflow:hidden;isolation:isolate;--wave:rgba(255,255,255,.42)}
+  .btn-ghost,.cf-pill:not(.cf-tg){--wave:rgba(0,229,255,.32)}
+  .btn::after,.cf-pill::after{content:"";position:absolute;top:-10%;bottom:-10%;left:0;width:70%;z-index:-1;pointer-events:none;
+    background:linear-gradient(100deg, transparent 0%, var(--wave) 45%, rgba(255,255,255,.08) 60%, transparent 100%);
+    transform:translateX(-160%) skewX(-18deg)}
+  .btn::before,.cf-pill:not(.cf-badge)::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;border-radius:inherit;opacity:0;
+    background:radial-gradient(120px circle at var(--bx,50%) var(--by,50%), var(--wave), transparent 70%);transition:opacity .3s}
+  .btn:hover::before,.cf-pill:hover::before{opacity:.55}
+  .btn-ghost:hover{box-shadow:0 0 22px rgba(0,229,255,.25)}
+  @media (prefers-reduced-motion:no-preference){
+    .btn:hover::after,.btn:focus-visible::after,.cf-pill:not(.cf-badge):hover::after,.cf-pill:focus-visible::after{animation:wave .85s cubic-bezier(.3,.6,.2,1)}
+    @keyframes wave{from{transform:translateX(-160%) skewX(-18deg)}to{transform:translateX(260%) skewX(-18deg)}}
+  }
+
   /* ===== Кинематографичный футер (порт motion-footer) ===== */
   main{position:relative;z-index:2;background:var(--bg);padding-bottom:120px;border-radius:0 0 44px 44px;
     border-bottom:1px solid var(--line);box-shadow:0 40px 80px rgba(0,0,0,.7)}
@@ -367,7 +382,7 @@
       <a href="#about">Обо мне</a>
       <a href="#contact">Контакты</a>
     </nav>
-    <a class="btn btn-main" href="https://t.me/seosale" target="_blank" rel="noopener">
+    <a data-magnetic class="btn btn-main" href="https://t.me/seosale" target="_blank" rel="noopener">
       <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.5 3.6 2.9 10.8c-1.3.5-1.3 1.2-.2 1.6l4.8 1.5 1.8 5.6c.2.6.4.8.9.8.4 0 .6-.2.9-.5l2.3-2.2 4.7 3.5c.9.5 1.5.2 1.7-.8l3.1-14.6c.3-1.3-.5-1.9-1.4-1.5ZM9.6 14.2l8.6-7.8c.4-.3-.1-.5-.6-.2L7.4 13l-.1.1 2.3.7Z"/></svg>
       <span>Обсудить рекламу</span>
     </a>
@@ -383,8 +398,8 @@
         <h1 id="h1">Контекстная реклама в Яндекс Директе и VK Ads</h1>
         <p class="lead">Работаю с Директом с 2003 года. Настраиваю и веду рекламу, связываю её с Яндекс Метрикой и считаю результат в заявках и продажах, а не в кликах.</p>
         <div class="cta">
-          <a class="btn btn-main" href="https://t.me/seosale" target="_blank" rel="noopener">Написать в Telegram</a>
-          <a class="btn btn-ghost" href="tel:+79629480566">+7 962 948-05-66</a>
+          <a data-magnetic class="btn btn-main" href="https://t.me/seosale" target="_blank" rel="noopener">Написать в Telegram</a>
+          <a data-magnetic class="btn btn-ghost" href="tel:+79629480566">+7 962 948-05-66</a>
         </div>
       </div>
       <figure class="portrait" id="portrait">
@@ -812,6 +827,12 @@
       });
     }
   }
+
+  /* 7. Блик за курсором внутри кнопок */
+  document.querySelectorAll('.btn, .cf-pill').forEach(b => b.addEventListener('pointermove', e => {
+    const r = b.getBoundingClientRect();
+    b.style.setProperty('--bx', (e.clientX - r.left) + 'px'); b.style.setProperty('--by', (e.clientY - r.top) + 'px');
+  }));
 
   /* 5. Подсветка карточек за курсором */
   document.querySelectorAll('.case').forEach(c => c.addEventListener('pointermove', e => {
